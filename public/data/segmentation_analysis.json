@@ -1,95 +1,56 @@
 {
-  "Japan": {
-    "By Service Type": {
-      "Mechanical Engineering Services": {
-        "Product Design & Development": {
-          "Concept design & system architecture": {},
-          "3D CAD modeling & detailed design": {},
-          "Component & assembly engineering": {},
-          "Design optimization & cost engineering": {}
-        },
-        "Analysis & Simulation (CAE)": {
-          "Structural (FEA) analysis": {},
-          "Thermal & CFD analysis": {},
-          "NVH, fatigue & durability analysis": {},
-          "Motion & multi-body simulation": {}
-        },
-        "Manufacturing & Industrial Engineering": {
-          "Process engineering & production planning": {},
-          "Tooling, fixtures & BIW support": {},
-          "Plant layout & line optimization": {},
-          "DFM / DFA": {}
-        },
-        "Prototyping & Testing": {
-          "Rapid & functional prototyping": {},
-          "Physical validation & lab testing": {},
-          "Material testing & field validation": {}
-        },
-        "Lifecycle & Sustenance Engineering": {
-          "Engineering change management": {},
-          "Value engineering & cost reduction": {},
-          "Reverse engineering": {},
-          "Obsolescence & legacy support": {}
-        }
+  "Europe": {
+    "By Test Type": {
+      "Emissions Testing": {
+        "Radiated Emissions": {},
+        "Conducted Emissions": {}
       },
-      "Embedded Engineering Services": {
-        "Embedded Software & Firmware": {
-          "Firmware & device driver development": {},
-          "RTOS & middleware development": {},
-          "Application software development": {}
-        },
-        "Hardware & Electronics Design": {
-          "PCB design & circuit development": {},
-          "Power electronics": {},
-          "Sensor & actuator integration": {}
-        },
-        "ECU & Control Systems": {
-          "ECU architecture & development": {},
-          "Control algorithms & model-based design": {},
-          "AUTOSAR & calibration": {}
-        },
-        "Connectivity & Integration": {
-          "Automotive & industrial protocols (CAN, LIN, etc.)": {},
-          "Wireless & IoT integration": {},
-          "Telematics & gateway systems": {}
-        },
-        "Testing & Validation": {
-          "Unit, integration & system testing": {},
-          "HIL and SIL testing": {},
-          "Debugging & automation frameworks": {}
-        },
-        "Functional Safety & Cybersecurity": {
-          "Functional safety standard": {},
-          "Risk assessment & compliance": {},
-          "Embedded cybersecurity": {}
-        },
-        "System Integration & Lifecycle Support": {
-          "Hardware-software integration": {},
-          "System validation & optimization": {},
-          "OTA updates & maintenance": {}
-        }
+      "Immunity Testing": {
+        "ESD (Electrostatic Discharge)": {},
+        "EFT/Burst": {},
+        "Surge Immunity": {},
+        "Radiated Immunity": {},
+        "Conducted Immunity": {}
+      },
+      "Specialized EMC Testing": {
+        "Automotive EMC": {},
+        "Military/Defense EMC": {},
+        "Aerospace EMC": {}
       }
     },
-    "By Engagement Model": {
-      "Project-Based Services": {},
-      "Staff Augmentation and Dedicated Teams": {},
-      "Managed Engineering Services": {},
-      "Build-Operate-Transfer (BOT)": {}
+    "By Certification & Compliance Scope": {
+      "Pre-Compliance Testing": {},
+      "Full Compliance Testing": {},
+      "Certification & Documentation Support": {}
     },
-    "By Delivery Model": {
-      "Onsite": {},
-      "Offshore": {},
-      "Hybrid": {}
+    "By Service Delivery Model": {
+      "In-Lab Testing": {},
+      "On-Site Testing": {},
+      "Hybrid / Remote Support": {}
+    },
+    "By Customer Type": {
+      "OEMs": {},
+      "Component Manufacturers": {},
+      "R&D / Design Firms & Startups": {},
+      "System Integrators": {}
     },
     "By End-Use Industry": {
-      "Automotive & Mobility": {},
-      "Industrial Equipment & Automation": {},
-      "Semiconductor & Electronics": {},
+      "Automotive & E-Mobility": {},
+      "Industrial & Automation": {},
+      "Consumer Electronics & Appliances": {},
       "Medical Devices": {},
-      "Aerospace & Defense": {},
-      "Energy & Utilities": {},
-      "Telecom Infrastructure": {},
-      "Consumer Devices": {}
+      "Telecom & IoT": {},
+      "Others (Aerospace & Defense, etc.)": {}
+    },
+    "By Region": {
+      "U.K.": {},
+      "Germany": {},
+      "Italy": {},
+      "France": {},
+      "Spain": {},
+      "Russia": {},
+      "Nordics": {},
+      "Rest of Europe": {}
     }
   }
 }

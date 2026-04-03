@@ -1472,9 +1472,9 @@ export async function processJsonDataAsync(
     
     // Build metadata
     const metadata: Metadata = {
-      market_name: 'Mechanical Engineering And Embedded Engineering Services Outsourcing Market',
+      market_name: 'EMC Testing Market',
       market_type: 'Market Analysis',
-      industry: 'Healthcare & Pharmaceuticals',
+      industry: 'EMC Testing & Compliance',
       years: allYears,
       start_year: startYear,
       base_year: baseYear,

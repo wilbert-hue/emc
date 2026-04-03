@@ -18,37 +18,40 @@ export interface CustomerIntelligenceData {
   customers: Customer[]
 }
 
-// Realistic customer name generators by type
+// Realistic customer name generators by type (EMC Testing market)
 const residentialNames = [
-  'Solar Home', 'Rooftop Solar', 'Green Energy Home', 'SunPower Residential',
-  'HomeGrid Solar', 'Bright Home Energy', 'SolarEdge Home', 'EcoHome Solar',
-  'Smart Home Solar', 'Residential Power'
+  'EMC Test Lab', 'Compliance Solutions', 'Testing Center', 'EMC Services',
+  'Test & Certification', 'EMC Compliance Lab', 'Signal Integrity Lab', 'RF Testing Hub',
+  'Product Certification Center', 'EMC Validation Lab'
 ]
 
 const commercialNames = [
-  'Industrial Solar Park', 'Commercial Solar Solutions', 'Business Energy Center',
-  'Solar Power Plant', 'Corporate Solar Hub', 'Enterprise Energy', 'Solar Campus',
-  'Factory Solar System'
+  'Industrial EMC Lab', 'Automotive Test Center', 'Defense EMC Facility',
+  'Aerospace Testing Hub', 'Electronics Validation Lab', 'Medical Device Testing',
+  'Telecom EMC Lab', 'IoT Certification Center'
 ]
 
 const utilityNames = [
-  'Grid-Scale Solar Farm', 'Utility Solar Station', 'Power Grid Solar',
-  'Megawatt Solar Park', 'Regional Solar Utility', 'Solar Generation Station',
-  'Grid Solar Complex', 'Utility Power Station'
+  'National EMC Laboratory', 'Accredited Test House', 'Standards Compliance Center',
+  'Full-Service EMC Facility', 'Regional Certification Lab', 'Multi-Standard Test Lab',
+  'Advanced EMC Research Center', 'Pre-Compliance Testing Center'
 ]
 
 const locationSuffixes = [
-  'North', 'South', 'East', 'West', 'Central', 'Metro', 'Downtown', 'Uptown',
-  'Riverside', 'Parkview', 'Hillside', 'Valley', 'Coastal', 'Mountain'
+  'Berlin', 'Munich', 'Paris', 'Lyon', 'London', 'Manchester', 'Milan', 'Rome',
+  'Madrid', 'Barcelona', 'Stockholm', 'Copenhagen', 'Warsaw', 'Prague'
 ]
 
 // Region-specific prefixes
 const regionPrefixes: Record<string, string[]> = {
-  'North America': ['American', 'United', 'National', 'Regional', 'Metropolitan'],
-  'Latin America': ['Latino', 'Americas', 'Continental', 'Regional', 'National'],
-  'Europe': ['European', 'Continental', 'Regional', 'National', 'Metropolitan'],
-  'Asia Pacific': ['Asia', 'Pacific', 'Regional', 'National', 'Metropolitan'],
-  'Middle East & Africa': ['Middle East', 'Regional', 'National', 'Gulf', 'African']
+  'U.K.': ['British', 'UK', 'National', 'Royal', 'Imperial'],
+  'Germany': ['Deutsche', 'German', 'Federal', 'Rhein', 'Bayern'],
+  'Italy': ['Italian', 'Milano', 'Roma', 'Torino', 'National'],
+  'France': ['French', 'Parisian', 'National', 'Continental', 'Eurolab'],
+  'Spain': ['Iberian', 'Spanish', 'Nacional', 'Iberia', 'Mediterranean'],
+  'Russia': ['Russian', 'Moscow', 'Federal', 'Ural', 'National'],
+  'Nordics': ['Nordic', 'Scandinavian', 'Northern', 'Baltic', 'Arctic'],
+  'Rest of Europe': ['European', 'Continental', 'Central', 'Regional', 'Pan-European']
 }
 
 function generateCustomerName(region: string, endUserSegment: string, index: number): string {
@@ -57,10 +60,10 @@ function generateCustomerName(region: string, endUserSegment: string, index: num
   const location = locationSuffixes[index % locationSuffixes.length]
 
   let baseName = ''
-  if (endUserSegment === 'Residential') {
-    baseName = residentialNames[index % residentialNames.length]
-  } else if (endUserSegment === 'Commercial and Industrial') {
+  if (endUserSegment === 'Automotive & E-Mobility' || endUserSegment === 'Industrial & Automation') {
     baseName = commercialNames[index % commercialNames.length]
+  } else if (endUserSegment === 'Consumer Electronics & Appliances' || endUserSegment === 'Telecom & IoT') {
+    baseName = residentialNames[index % residentialNames.length]
   } else {
     baseName = utilityNames[index % utilityNames.length]
   }
@@ -83,20 +86,26 @@ function seededRandom(seed: number): () => number {
 }
 
 function generateCustomerCount(region: string, endUserSegment: string): number {
-  // Base multipliers by region (reflecting market size)
+  // Base multipliers by region (reflecting EMC testing market size in Europe)
   const regionMultipliers: Record<string, number> = {
-    'North America': 1.2,
-    'Europe': 1.0,
-    'Asia Pacific': 1.3,
-    'Latin America': 0.7,
-    'Middle East & Africa': 0.6
+    'U.K.': 1.1,
+    'Germany': 1.4,
+    'Italy': 0.7,
+    'France': 1.0,
+    'Spain': 0.6,
+    'Russia': 0.5,
+    'Nordics': 0.8,
+    'Rest of Europe': 0.7
   }
 
-  // Base multipliers by end user type
+  // Base multipliers by end-use industry
   const segmentMultipliers: Record<string, number> = {
-    'Residential': 1.5,              // Most common
-    'Commercial and Industrial': 1.0, // Medium
-    'Utility-scale': 0.4              // Fewer but larger projects
+    'Automotive & E-Mobility': 1.4,
+    'Industrial & Automation': 1.0,
+    'Consumer Electronics & Appliances': 1.2,
+    'Medical Devices': 0.8,
+    'Telecom & IoT': 0.9,
+    'Others (Aerospace & Defense, etc.)': 0.5
   }
 
   // Base count range
@@ -125,17 +134,23 @@ function generateCustomerCount(region: string, endUserSegment: string): number {
  */
 export function generateCustomerIntelligenceData(): CustomerIntelligenceData[] {
   const regions = [
-    'North America',
-    'Latin America',
-    'Europe',
-    'Asia Pacific',
-    'Middle East & Africa'
+    'U.K.',
+    'Germany',
+    'Italy',
+    'France',
+    'Spain',
+    'Russia',
+    'Nordics',
+    'Rest of Europe'
   ]
 
   const endUserSegments = [
-    'Residential',
-    'Commercial and Industrial',
-    'Utility-scale'
+    'Automotive & E-Mobility',
+    'Industrial & Automation',
+    'Consumer Electronics & Appliances',
+    'Medical Devices',
+    'Telecom & IoT',
+    'Others (Aerospace & Defense, etc.)'
   ]
 
   const data: CustomerIntelligenceData[] = []
@@ -152,8 +167,8 @@ export function generateCustomerIntelligenceData(): CustomerIntelligenceData[] {
           name: generateCustomerName(region, endUserSegment, i),
           region,
           endUserSegment,
-          type: endUserSegment === 'Residential' ? 'residential'
-                : endUserSegment === 'Commercial and Industrial' ? 'commercial'
+          type: (endUserSegment === 'Automotive & E-Mobility' || endUserSegment === 'Industrial & Automation') ? 'commercial'
+                : (endUserSegment === 'Consumer Electronics & Appliances' || endUserSegment === 'Telecom & IoT') ? 'residential'
                 : 'utility'
         })
       }
@@ -317,82 +332,52 @@ export function parseCustomerIntelligenceFromData(rows: Record<string, any>[]): 
     let normalizedRegion = region || null
     if (region) {
       const lowerRegion = region.toLowerCase()
-      if (lowerRegion.includes('north america') || lowerRegion.includes('usa') || lowerRegion.includes('united states') || lowerRegion.includes('u.s.')) {
-        normalizedRegion = 'North America'
-      } else if (lowerRegion.includes('latin america') || lowerRegion.includes('south america')) {
-        normalizedRegion = 'Latin America'
-      } else if (lowerRegion.includes('europe')) {
-        normalizedRegion = 'Europe'
-      } else if (lowerRegion.includes('asia') || lowerRegion.includes('pacific')) {
-        normalizedRegion = 'Asia Pacific'
-      } else if (lowerRegion.includes('middle east') || lowerRegion.includes('africa')) {
-        normalizedRegion = 'Middle East & Africa'
+      if (lowerRegion.includes('u.k.') || lowerRegion.includes('united kingdom') || lowerRegion.includes('uk') || lowerRegion.includes('britain')) {
+        normalizedRegion = 'U.K.'
+      } else if (lowerRegion.includes('germany') || lowerRegion.includes('deutschland')) {
+        normalizedRegion = 'Germany'
+      } else if (lowerRegion.includes('italy') || lowerRegion.includes('italia')) {
+        normalizedRegion = 'Italy'
+      } else if (lowerRegion.includes('france')) {
+        normalizedRegion = 'France'
+      } else if (lowerRegion.includes('spain') || lowerRegion.includes('espa')) {
+        normalizedRegion = 'Spain'
+      } else if (lowerRegion.includes('russia')) {
+        normalizedRegion = 'Russia'
+      } else if (lowerRegion.includes('nordic') || lowerRegion.includes('sweden') || lowerRegion.includes('norway') || lowerRegion.includes('denmark') || lowerRegion.includes('finland')) {
+        normalizedRegion = 'Nordics'
       } else {
-        normalizedRegion = region
+        normalizedRegion = 'Rest of Europe'
       }
     }
 
-    // If still no region, try to find it in other columns or use "Unknown"
+    // If still no region, use "Unknown"
     if (!normalizedRegion) {
-      for (const key in row) {
-        if (key.startsWith('_')) continue
-        const value = String(row[key] || '').toLowerCase()
-        if (value.includes('north america') || value.includes('usa') || value.includes('united states')) {
-          normalizedRegion = 'North America'
-          break
-        } else if (value.includes('latin america') || value.includes('south america')) {
-          normalizedRegion = 'Latin America'
-          break
-        } else if (value.includes('europe')) {
-          normalizedRegion = 'Europe'
-          break
-        } else if (value.includes('asia') || value.includes('pacific')) {
-          normalizedRegion = 'Asia Pacific'
-          break
-        } else if (value.includes('middle east') || value.includes('africa')) {
-          normalizedRegion = 'Middle East & Africa'
-          break
-        }
-      }
-      if (!normalizedRegion) {
-        normalizedRegion = 'Unknown'
-      }
+      normalizedRegion = 'Unknown'
     }
 
     // Normalize end user segment
     let normalizedSegment = endUserSegment || null
     if (endUserSegment) {
       const lowerSegment = endUserSegment.toLowerCase()
-      if (lowerSegment.includes('residential') || lowerSegment.includes('home')) {
-        normalizedSegment = 'Residential'
-      } else if (lowerSegment.includes('commercial') || lowerSegment.includes('industrial')) {
-        normalizedSegment = 'Commercial and Industrial'
-      } else if (lowerSegment.includes('utility') || lowerSegment.includes('grid')) {
-        normalizedSegment = 'Utility-scale'
+      if (lowerSegment.includes('automotive') || lowerSegment.includes('mobility') || lowerSegment.includes('ev')) {
+        normalizedSegment = 'Automotive & E-Mobility'
+      } else if (lowerSegment.includes('industrial') || lowerSegment.includes('automation')) {
+        normalizedSegment = 'Industrial & Automation'
+      } else if (lowerSegment.includes('consumer') || lowerSegment.includes('electronics') || lowerSegment.includes('appliance')) {
+        normalizedSegment = 'Consumer Electronics & Appliances'
+      } else if (lowerSegment.includes('medical') || lowerSegment.includes('device')) {
+        normalizedSegment = 'Medical Devices'
+      } else if (lowerSegment.includes('telecom') || lowerSegment.includes('iot')) {
+        normalizedSegment = 'Telecom & IoT'
       } else {
-        normalizedSegment = endUserSegment
+        normalizedSegment = 'Others (Aerospace & Defense, etc.)'
       }
     }
 
-    // If still no segment, try to find it in other columns or use "Unknown"
+    // If still no segment, use "Unknown"
     if (!normalizedSegment) {
-      for (const key in row) {
-        if (key.startsWith('_')) continue
-        const value = String(row[key] || '').toLowerCase()
-        if (value.includes('residential') || value.includes('home')) {
-          normalizedSegment = 'Residential'
-          break
-        } else if (value.includes('commercial') || value.includes('industrial')) {
-          normalizedSegment = 'Commercial and Industrial'
-          break
-        } else if (value.includes('utility') || value.includes('grid')) {
-          normalizedSegment = 'Utility-scale'
-          break
-        }
-      }
-      if (!normalizedSegment) {
-        normalizedSegment = 'Unknown'
-      }
+      normalizedSegment = 'Unknown'
     }
 
     // Create customer object
@@ -401,8 +386,8 @@ export function parseCustomerIntelligenceFromData(rows: Record<string, any>[]): 
       name: customerName,
       region: normalizedRegion,
       endUserSegment: normalizedSegment,
-      type: normalizedSegment === 'Residential' ? 'residential'
-            : normalizedSegment === 'Commercial and Industrial' ? 'commercial'
+      type: (normalizedSegment === 'Automotive & E-Mobility' || normalizedSegment === 'Industrial & Automation') ? 'commercial'
+            : (normalizedSegment === 'Consumer Electronics & Appliances' || normalizedSegment === 'Telecom & IoT') ? 'residential'
             : 'utility'
     }
 

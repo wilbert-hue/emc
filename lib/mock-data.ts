@@ -31,32 +31,33 @@ export function createMockData(): ComparisonData {
       geographies: {
         global: [],
         regions: [],
-        countries: { 'Japan': ['Japan'] },
-        all_geographies: ['Japan']
+        countries: {},
+        all_geographies: ['Europe', 'U.K.', 'Germany', 'Italy', 'France', 'Spain', 'Russia', 'Nordics', 'Rest of Europe']
       },
       segments: {
-        'By Service Type': {
+        'By Test Type': {
           type: 'hierarchical',
           items: [],
           hierarchy: {},
-          b2b_hierarchy: {},
-          b2c_hierarchy: {},
-          b2b_items: [],
-          b2c_items: []
         },
-        'By Engagement Model': {
+        'By Certification & Compliance Scope': {
           type: 'flat',
-          items: ['Project-Based Services', 'Staff Augmentation and Dedicated Teams', 'Managed Engineering Services', 'Build-Operate-Transfer (BOT)'],
+          items: ['Pre-Compliance Testing', 'Full Compliance Testing', 'Certification & Documentation Support'],
           hierarchy: {},
         },
-        'By Delivery Model': {
+        'By Service Delivery Model': {
           type: 'flat',
-          items: ['Onsite', 'Offshore', 'Hybrid'],
+          items: ['In-Lab Testing', 'On-Site Testing', 'Hybrid / Remote Support'],
+          hierarchy: {},
+        },
+        'By Customer Type': {
+          type: 'flat',
+          items: ['OEMs', 'Component Manufacturers', 'R&D / Design Firms & Startups', 'System Integrators'],
           hierarchy: {},
         },
         'By End-Use Industry': {
           type: 'flat',
-          items: ['Automotive & Mobility', 'Industrial Equipment & Automation', 'Semiconductor & Electronics', 'Medical Devices', 'Aerospace & Defense', 'Energy & Utilities', 'Telecom Infrastructure', 'Consumer Devices'],
+          items: ['Automotive & E-Mobility', 'Industrial & Automation', 'Consumer Electronics & Appliances', 'Medical Devices', 'Telecom & IoT', 'Others (Aerospace & Defense, etc.)'],
           hierarchy: {},
         }
       }
